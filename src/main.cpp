@@ -9,7 +9,7 @@
 #define PATT_PIN 2        // button pin to switch animations
 
 #define LED_COUNT 18      // how many LEDs on strip
-#define PRIMARY_HUE 24
+#define PRIMARY_HUE 224
 #define WAVE_MAX 255
 #define WAVE_MIN 8
 
