@@ -38,6 +38,7 @@ bool next_mask_idx = true;
 unsigned long pressed_millis = 0;
 bool do_startup = true;
 bool do_mask_startup = true;
+uint8_t pulse_idx = 0;
 
 // debounce
 bool pressed = false;
@@ -45,6 +46,7 @@ bool acted_patt = false;
 
 void next_pattern();
 void patt_solid();
+void patt_pulse();
 void patt_scroll();
 void patt_rainbow();
 
@@ -137,6 +139,18 @@ void next_pattern() {
 
 void patt_solid() {
   fill_solid(strip, startup_idx, CHSV(PRIMARY_HUE, 255, 255));
+}
+
+void patt_pulse() {
+  strip[pulse_idx].setHSV(PRIMARY_HUE, 255, 255);
+  EVERY_N_MILLIS(20) {
+    if (pulse_idx < LED_COUNT) {
+      pulse_idx++;
+    } else {
+      pulse_idx = 0;
+    }
+  }
+  EVERY_N_MILLIS(1) strip.fadeToBlackBy(8);
 }
 
 void patt_scroll() {
