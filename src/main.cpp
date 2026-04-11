@@ -51,7 +51,7 @@ void patt_scroll();
 void patt_rainbow();
 
 typedef void (*pattern_list_t[])();
-pattern_list_t patterns = {patt_solid, patt_scroll, patt_rainbow};
+pattern_list_t patterns = {patt_solid, patt_pulse, patt_scroll, patt_rainbow};
 uint8_t current_pattern_idx = 0;
 
 void poll_button() {
