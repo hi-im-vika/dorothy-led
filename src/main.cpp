@@ -24,8 +24,9 @@ uint8_t global_brightness = 255;
 // state machine
 unsigned long pressed_millis = 0;
 bool do_startup = true;
-bool do_mask_startup = true;
-uint8_t pulse_idx = 0;
+
+uint8_t startup_idx = 0;
+bool next_startup_idx = true;
 
 // debounce
 bool pressed = false;
@@ -33,8 +34,8 @@ bool acted_patt = false;
 
 void next_pattern();
 
-typedef void (*pattern_list_t[])();
-pattern_list_t patterns = {patt_solid, patt_pulse, patt_scroll, patt_rainbow};
+typedef void (*pattern_list_t[])(CRGBArray<LED_COUNT> strip, uint8_t startup_idx);
+pattern_list_t patterns = { Pattern::patt_solid, Pattern::patt_pulse, Pattern::patt_scroll, Pattern::patt_rainbow };
 uint8_t current_pattern_idx = 0;
 
 void poll_button() {
@@ -95,11 +96,11 @@ void loop() {
       next_startup_idx = false;
     }
   }
+  
   if (!do_startup) {
     poll_button();
     FastLED.setBrightness(global_brightness);
   }
-  // update mask
 
   // show all
   FastLED.show();
