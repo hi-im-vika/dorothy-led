@@ -96,10 +96,10 @@ void setup() {
 }
 
 void loop() {
-  FastLED.clear();
   patterns[current_pattern_idx]();
   // update visor
   if (do_startup) {
+    // FastLED.clear();
     EVERY_N_MILLIS(MASK_STARTUP_UPDATE_TIME) next_startup_idx = true;
     if (do_startup && next_startup_idx) {
       if (startup_idx < LED_COUNT) {
