@@ -33,6 +33,7 @@ OneButton patt_btn;
 bool pause = false;
 
 void next_pattern();
+void prev_pattern();
 
 typedef void (*pattern_list_t[])(CRGBArray<LED_COUNT> strip, uint8_t startup_idx);
 pattern_list_t patterns = { Pattern::patt_solid, Pattern::patt_pulse, Pattern::patt_scroll, Pattern::patt_rainbow };
@@ -90,6 +91,20 @@ void loop() {
   // show all
   FastLED.show();
   yield();
+}
+
+void prev_pattern() {
+  // check for underflow
+  uint8_t result = (global_brightness << 1) + 1;
+  if (result == global_brightness) {
+    global_brightness = 0b11;
+    current_pattern_idx = (current_pattern_idx - 1) % ARRAY_SIZE(patterns);
+    EEPROM.write(0, current_pattern_idx);
+    EEPROM.write(1, global_brightness);
+  } else {
+    global_brightness = (global_brightness << 1) + 1;
+    EEPROM.write(1, global_brightness);
+  }
 }
 
 void next_pattern() {
