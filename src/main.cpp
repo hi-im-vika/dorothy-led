@@ -38,29 +38,8 @@ typedef void (*pattern_list_t[])(CRGBArray<LED_COUNT> strip, uint8_t startup_idx
 pattern_list_t patterns = { Pattern::patt_solid, Pattern::patt_pulse, Pattern::patt_scroll, Pattern::patt_rainbow };
 uint8_t current_pattern_idx = 0;
 
-void poll_button() {
-  // debounce tomfoolery
-  bool any_button_pressed = digitalRead(PATT_PIN) == LOW;
-  if (any_button_pressed && !pressed) {
-    pressed = true;
-    pressed_millis = millis();
-  }
-
-  // switch anim
-  if (pressed) {
-    // logic
-    if (millis() - pressed_millis > DEBOUNCE_DELAY) {
-      if (digitalRead(PATT_PIN) == LOW && !acted_patt) {
-        next_pattern();
-        acted_patt = true;
-        // EEPROM.write(0, current_pattern_idx);
-        // EEPROM.commit();
-      } else if (digitalRead(PATT_PIN) == HIGH && acted_patt) {
-        pressed = false;
-        acted_patt = false;
-      }
-    }
-  }
+void long_click_cb() {
+  pause = !pause;
 }
 
 void setup() {
