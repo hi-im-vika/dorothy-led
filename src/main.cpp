@@ -64,7 +64,13 @@ void poll_button() {
 }
 
 void setup() {
-  pinMode(PATT_PIN, INPUT_PULLUP);
+  patt_btn.setup(PATT_PIN, INPUT_PULLUP, true);
+  patt_btn.attachClick(next_pattern);
+  patt_btn.attachDoubleClick(prev_pattern);
+  patt_btn.attachLongPressStart(long_click_cb);
+  patt_btn.setDebounceMs(DEBOUNCE_DELAY);
+  patt_btn.setClickMs(150);
+  patt_btn.setLongPressIntervalMs(300);
   CFastLED::addLeds<NEOPIXEL, LED_PIN>(strip, LED_COUNT);
 
   EEPROM.begin(); // read last chosen animation
