@@ -1,6 +1,7 @@
 #include <Arduino.h>
 #include <FastLED.h>
 #include <EEPROM.h>
+#include <OneButton.h>
 
 #include "types.hpp"
 #include "Pattern.hpp"
