@@ -29,9 +29,8 @@ bool do_startup = true;
 uint8_t startup_idx = 0;
 bool next_startup_idx = true;
 
-// debounce
-bool pressed = false;
-bool acted_patt = false;
+OneButton patt_btn;
+bool pause = false;
 
 void next_pattern();
 
