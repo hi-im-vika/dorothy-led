@@ -55,6 +55,7 @@ void setup() {
   patt_btn.setLongPressIntervalMs(300);
 
   trig_btn.setup(TRIG_PIN, INPUT_PULLUP, true);
+  trig_btn.attachClick(next_pattern);
 
   CFastLED::addLeds<NEOPIXEL, LED_PIN>(strip, LED_COUNT);
 
@@ -91,6 +92,7 @@ void loop() {
     
     if (!do_startup) {
       patt_btn.tick();
+      trig_btn.tick();
       CRGB currcol = strip[zap_idx];
       strip[zap_idx].setHSV(0,0,255);
       EVERY_N_MILLIS(10) {
@@ -104,6 +106,7 @@ void loop() {
     }
   } else{
     patt_btn.tick();
+    trig_btn.tick();
     FastLED.clear();
   }
 
