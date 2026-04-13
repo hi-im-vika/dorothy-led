@@ -19,8 +19,8 @@
 // globals
 // LED stuff
 CRGBArray<LED_COUNT> strip;
-
 uint8_t global_brightness = 255;
+uint8_t zap_idx = 0;
 
 // state machine
 unsigned long pressed_millis = 0;
@@ -68,24 +68,38 @@ void setup() {
 }
 
 void loop() {
-  patterns[current_pattern_idx](strip, startup_idx);
-  // update visor
-  if (do_startup) {
-    // FastLED.clear();
-    EVERY_N_MILLIS(MASK_STARTUP_UPDATE_TIME) next_startup_idx = true;
-    if (do_startup && next_startup_idx) {
-      if (startup_idx < LED_COUNT) {
-        startup_idx++;
-      } else {
-        do_startup = false;
+  if (!pause) {
+    patterns[current_pattern_idx](strip, startup_idx);
+    // update visor
+    if (do_startup) {
+      // FastLED.clear();
+      EVERY_N_MILLIS(MASK_STARTUP_UPDATE_TIME) next_startup_idx = true;
+      if (do_startup && next_startup_idx) {
+        if (startup_idx < LED_COUNT) {
+          startup_idx++;
+        } else {
+          do_startup = false;
+        }
+        next_startup_idx = false;
       }
-      next_startup_idx = false;
     }
-  }
-  
-  if (!do_startup) {
-    poll_button();
-    FastLED.setBrightness(global_brightness);
+    
+    if (!do_startup) {
+      patt_btn.tick();
+      CRGB currcol = strip[zap_idx];
+      strip[zap_idx].setHSV(0,0,255);
+      EVERY_N_MILLIS(10) {
+          if (zap_idx < LED_COUNT) {
+          zap_idx++;
+          } else {
+          zap_idx = 0;
+          }
+      }
+      FastLED.setBrightness(global_brightness);
+    }
+  } else{
+    patt_btn.tick();
+    FastLED.clear();
   }
 
   // show all
