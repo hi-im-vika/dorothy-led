@@ -11,6 +11,7 @@
 #define LED_PIN 10        // data pin for LED strip
 #define SENSE_PIN 16      // sense pin to detect if strip is connected
 #define PATT_PIN 2        // button pin to switch animations
+#define TRIG_PIN 3        // button pin for trigger
 
 #define MASK_STARTUP_UPDATE_TIME 20
 
@@ -30,6 +31,7 @@ uint8_t startup_idx = 0;
 bool next_startup_idx = true;
 
 OneButton patt_btn;
+OneButton trig_btn;
 bool pause = false;
 
 void next_pattern();
@@ -51,6 +53,9 @@ void setup() {
   patt_btn.setDebounceMs(DEBOUNCE_DELAY);
   patt_btn.setClickMs(150);
   patt_btn.setLongPressIntervalMs(300);
+
+  trig_btn.setup(TRIG_PIN, INPUT_PULLUP, true);
+
   CFastLED::addLeds<NEOPIXEL, LED_PIN>(strip, LED_COUNT);
 
   EEPROM.begin(); // read last chosen animation
